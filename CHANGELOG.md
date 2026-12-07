@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0.0 (2026.12.07)
+
+- [Added] 현장실습, 교환학생, 군학점 등 KLAS 시간표에 없는 학기와 과목을 시간표에 표시하도록 추가했습니다. (https://github.com/kw-service/klas-helper-extension/pull/48)
+- [Added] 이미지 크기를 본문 너비에 맞추고 원본 크기로 전환할 수 있는 기능을 추가했습니다. (https://github.com/kw-service/klas-helper-extension/pull/44)
+- [Updated] 계절학기 강의실의 시간표 문구를 같은 교시와 장소끼리 묶어 표시하도록 개선했습니다. (https://github.com/kw-service/klas-helper-extension/pull/49)
+- [Updated] 수강 과목 현황의 과제 칼럼에 퀴즈를 포함하고 동적 링크를 적용했습니다. (https://github.com/kw-service/klas-helper-extension/pull/45)
+- [Updated] 홈 화면의 온라인 강의에서 ZOOM 또는 녹화 영상이 없는 항목을 제외하도록 변경했습니다. (https://github.com/kw-service/klas-helper-extension/pull/43)
+- [Fixed] 뒤로가기 후 로딩 오버레이가 사라지지 않는 문제를 수정했습니다. (https://github.com/kw-service/klas-helper-extension/pull/46)
+
 ## 2.2.1.0 (2026.02.26)
 
 - [Fixed] Firefox 지원을 추가하였습니다. (https://github.com/kw-service/klas-helper-extension/pull/40)

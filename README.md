@@ -31,11 +31,11 @@ Latest ✔️ | Latest ✔️ | Latest ✔️ | Not Checked | Not Checked |
 
 ### Firefox
 
-[Releases](https://github.com/mirusu400/klas-helper-extension/releases) 에 존재하는 가장 최근 확장 프로그램 파일 `(*.xpi)` 를 다운받아 적용하면 됩니다.
+[Releases](https://github.com/kw-service/klas-helper-extension/releases) 에 존재하는 가장 최근 확장 프로그램 파일 `(*.xpi)` 를 다운받아 적용하면 됩니다.
 
 ### 기타
 
-[Releases](https://github.com/mirusu400/klas-helper-extension/releases) 에 존재하는 가장 최근 확장 프로그램 `소스 파일`을 다운받아 수동으로 적용하면 됩니다.
+[Releases](https://github.com/kw-service/klas-helper-extension/releases) 에 존재하는 가장 최근 확장 프로그램 `소스 파일`을 다운받아 수동으로 적용하면 됩니다.
 
 ## 🚀 기여
 
