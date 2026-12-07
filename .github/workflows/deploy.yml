@@ -3,22 +3,31 @@ name: Deploy
 on:
   release:
     types:
-      - created
+      - published
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chrome-web-store-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 18
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build
         run: npm run build
@@ -28,12 +37,12 @@ jobs:
           cd dist
           zip -r ../extension.zip .
 
-      - name: Deploy
-        uses: mnao305/chrome-extension-upload@v4.0.1
-        with:
-          file-path: extension.zip
-          extension-id: jicidjkhiefbhbgbfbemakjndloecjlf
-          client-id: ${{ secrets.CLIENT_ID }}
-          client-secret: ${{ secrets.CLIENT_SECRET }}
-          refresh-token: ${{ secrets.REFRESH_TOKEN }}
-          publish: true
+      - name: Upload and submit to Chrome Web Store
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          PUBLISHER_ID: ${{ secrets.PUBLISHER_ID }}
+          EXTENSION_ID: jicidjkhiefbhbgbfbemakjndloecjlf
+          EXTENSION_ZIP: extension.zip
+        run: ./scripts/publish-chrome-web-store.sh
